@@ -60,7 +60,7 @@ fi
 | `waybar` | Displays a status bar across the top of the screen. |
 | `wofi` | Displays menus for things like launching applications. |
 | `swayosd` | Shows an on-screen-display for things like brightness and volume. |
-| `kitty` | Terminal program which works well with Hyprland; e.g. no title bar. |
+| `kitty & Gnome-terminal` | Terminal programs |
 | `wlsunset` | Changes the color temperature of the display; i.e. a night light. |
 | `jq` | Parses the output from Hyprland tools inside some of the included scripts. |
 | `fonts-font-awesome` | Provides icons for Waybar and the system menu. |
