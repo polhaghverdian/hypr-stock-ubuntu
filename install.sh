@@ -8,7 +8,7 @@ os_release=$(lsb_release -s -r) # e.g. 26.04
 hyprland="hyprland hyprland-qtutils hypridle hyprlock hyprpaper hyprpolkitagent hyprpicker"
 audio="pipewire pipewire-pulse pipewire-alsa pipewire-audio pavucontrol"
 wayland_utilities_and_tools="waybar wofi swayosd wlsunset brightnessctl playerctl wl-clipboard uwsm"
-misc="kitty gnome-terminal fonts-font-awesome jq git ubuntu-wallpapers bluetooth network-manager-iwd power-profiles-daemon"
+misc="kitty gnome-terminal fonts-font-awesome jq git ubuntu-wallpapers bluetooth network-manager network-manager-iwd power-profiles-daemon"
 
 # Check if host has compatible distro and version
 if [ $os_id == "Ubuntu" ] && [ $os_release == "26.04" ]; then
@@ -24,6 +24,20 @@ sudo apt install -y $hyprland \
                     $wayland_utilities_and_tools \
                     $misc
 
-# Disable services from starting with systemd
-sudo systemctl --global disable waybar.service hyprpaper.service wpa_supplicant.service
-sudo systemctl disable systemd-networkd.service && sudo systemctl mask systemd-networkd.service
+## Disable services from starting with systemd
+
+# Disable for all users. We enable these manually with the start of hyprland
+sudo systemctl --global disable waybar.service \
+                                hyprpaper.service
+
+# We use NetworkManager and iwd instead of networkd and wpa_supplicant 
+sudo systemctl disable systemd-networkd.service \
+                       systemd-networkd.socket \
+                       wpa_supplicant.service
+
+ # Mask the service and socket, no one should be able to start this service file                       
+sudo systemctl mask systemd-networkd.service \
+                    systemd-networkd.socket
+
+
+# sudo netplan set --origin-hint 01-network-manager-all renderer=NetworkManager
