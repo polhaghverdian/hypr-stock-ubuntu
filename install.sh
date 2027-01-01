@@ -39,5 +39,11 @@ sudo systemctl disable systemd-networkd.service \
 sudo systemctl mask systemd-networkd.service \
                     systemd-networkd.socket
 
+# Disable systemd-networkd wait online service, because of stalling boot
+sudo systemctl disable systemd-networkd-wait-online.service && \
+sudo systemctl mask systemd-networkd-wait-online.service
 
-# sudo netplan set --origin-hint 01-network-manager-all renderer=NetworkManager
+# Lets remove all netplan config files and create a new one for NetworkManager
+sudo rm /etc/netplan/* && \
+sudo netplan set --origin-hint network-manager renderer=NetworkManager && \
+sudo netplan apply
